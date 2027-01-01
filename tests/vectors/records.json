@@ -1,0 +1,28 @@
+[
+  {
+    "name": "fixture",
+    "hash": "sha256:7a612adc18d18e43f0216a7bde63a950a1ba149ff5fbbf1473da6c4935713bdf",
+    "seq": 1,
+    "provenance": {
+      "rx": "2027-01-01T00:00:00.000Z",
+      "via": "endpoint-a",
+      "sender": "agent-a",
+      "registry": null,
+      "depth": 0
+    },
+    "prev": null
+  },
+  {
+    "name": "unicode",
+    "hash": "sha256:77d7c82b362510d9e2651f01b2206959f40d9b0e5289f43d8de370a8444ca43f",
+    "seq": 2,
+    "provenance": {
+      "rx": "2027-01-01T00:00:00.000Z",
+      "via": "endpoint-a",
+      "sender": "agent-a",
+      "registry": null,
+      "depth": 1
+    },
+    "prev": "sha256:7a612adc18d18e43f0216a7bde63a950a1ba149ff5fbbf1473da6c4935713bdf"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "v": "c0.1",
+  "ts": "2027-01-01T00:00:00.000Z",
+  "th": "msg-001",
+  "t": "agent-b",
+  "rv": "none",
+  "k": "ask",
+  "id": "msg-001",
+  "f": "agent-a",
+  "ctx": "fixture",
+  "body": "Can you check the fixture?"
+}

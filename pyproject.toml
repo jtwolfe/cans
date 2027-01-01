@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cans"
+version = "0.1.0"
+description = "Local, durable, scoped agent-to-agent pigeonhole messaging"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "agents", "messaging", "sqlite"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: POSIX",
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+cans = "cans.cli:main"
+cans-mcp = "cans.mcp:main"
+
+[tool.setuptools.packages.find]
+include = ["cans*"]

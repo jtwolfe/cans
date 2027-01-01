@@ -1,0 +1,24 @@
+{
+  "v": "c0.1",
+  "ts": "2027-01-01T00:00:00.000Z",
+  "th": "msg-001",
+  "t": "agent-b",
+  "rv": "ref",
+  "refs": [
+    "msg-001"
+  ],
+  "re": "msg-001",
+  "k": "ask",
+  "id": "msg-002",
+  "f": "agent-a",
+  "ev": [
+    "\u03b2",
+    "\u03b1"
+  ],
+  "ctx": "fixture",
+  "body": "\u00e9\r\ne\u0301\b\t\f\u0000\u001f\"\\\ud83c\udf40",
+  "art": [
+    "z",
+    "a"
+  ]
+}

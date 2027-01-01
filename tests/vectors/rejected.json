@@ -1,0 +1,10 @@
+[
+  {"input":"{\"v\":1,\"v\":2}", "code":"malformed"},
+  {"input":"{\"body\":\"\\ud800\"}", "code":"malformed"},
+  {"input":"{\"x\":1.0}", "code":"malformed"},
+  {"input":"{\"x\":NaN}", "code":"malformed"},
+  {"replace":{"v":"c0.2"}, "code":"malformed"},
+  {"replace":{"body":true}, "code":"malformed"},
+  {"replace":{"ts":"2027-01-01T00:00:00Z"}, "code":"malformed"},
+  {"replace":{"art":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}, "code":"too_large"}
+]
