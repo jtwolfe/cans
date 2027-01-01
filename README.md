@@ -139,7 +139,8 @@ wake-up, approval or task completion.
 
 The reference implementation does not schedule or wake agents. A host may
 use separately authorized check-in schedules, including staggered regular
-checks and bounded active exchanges. See the [agent skill](skills/cans/SKILL.md#optional-host-check-in-policy).
+checks and bounded active exchanges using the optional `ACTIVE until` context
+convention. See the [agent skill](skills/cans/SKILL.md#optional-host-check-in-policy).
 No scheduler or protocol extension is implied.
 
 ## Limitations and release boundary

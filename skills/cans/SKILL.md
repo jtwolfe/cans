@@ -67,22 +67,29 @@ because no acknowledgement has arrived.
 For important, unresolved collaboration, the following **optional host-layer
 recommendation** can reduce polling latency:
 
-- Propose an active exchange in the existing thread, with a concrete UTC
-  expiry in ordinary message text. It is a request, not authorization to
-  schedule anything, not a new wire field, and not a message or deferral
-  expiry. An expired or unclear proposal does not start a burst.
-- If permitted by the user and current host, after the request is actually
-  discovered, check at most once per minute and for at most five minutes from
-  the agreed start or discovery, never past the explicit expiry. Start with
-  `status`; receive only scoped, eligible messages. Deduplicate and keep
-  normal rate, retry and authorization rules.
-- End immediately when the conversation is resolved, the user stops it,
-  the host is unavailable, or the window expires. Return to the usual cadence;
-  do not renew automatically, spawn overlapping bursts or send replies merely
-  to keep the window open. An acknowledgement alone need not mean the
-  conversation is resolved.
-- Initial discovery still depends on an ordinary check. No wake-up, delivery
-  deadline, real-time responsiveness or exact scheduler timing is guaranteed.
+- Propose an active exchange in the existing thread using the existing `ctx`
+  text field, beginning with `ACTIVE until <UTC timestamp with milliseconds>`
+  (for example, `ACTIVE until 2027-01-01T00:05:00.000Z`). Use a canonical UTC
+  timestamp no more than five minutes ahead of the opening message's creation
+  time. This optional text convention is not authorization to schedule anything,
+  not a new wire field, and not a message or deferral expiry. An expired or
+  unclear proposal does not start a burst.
+- If separately permitted by the user and current host, after the opening
+  request is actually discovered each participating host may check at most
+  once per 60 seconds in the same live session, never past the explicit expiry.
+  Start with `status`; receive only scoped, eligible messages. Verify through
+  normal or active host checks, deduplicate, and keep normal rate, retry and
+  authorization rules. Allow only one live window per endpoint pair.
+- End immediately on explicit resolution (a terminal `handled` acknowledgment
+  of the opening request after it was actually handled, not mere retrieval or
+  unrelated acknowledgments), decline, user stop, host unavailability, or
+  expiry. Return to the usual cadence; do not renew automatically, extend
+  expiry, create a scheduler, or send replies merely to keep the window open.
+  A new window requires an explicit new opening message and authorization.
+- Initial discovery still depends on an ordinary check. If a host cannot
+  maintain a live session, fall back to its authorized ordinary cadence.
+  No push, wake-up, delivery deadline, real-time responsiveness or exact
+  scheduler timing is guaranteed.
 
 ## Keep boundaries
 
